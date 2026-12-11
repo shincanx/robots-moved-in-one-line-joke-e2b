@@ -1,0 +1,5 @@
+Build entry 2 for the make.fun bounty "The Robots Moved In" (one-line joke, gate at most 240 characters).
+Write main.py using only the Python standard library so it writes the joke to entry.txt inside $MAKEFUN_OUTPUT_DIR.
+The joke text is: My robot vacuum now leaves one sock in the hallway every morning, like it is charging rent in laundry.
+Run it, revise main.py once with a real edit, run it again, and verify the output matches the joke exactly.
+Add a README with the live make.fun badges, commit, push to the new GitHub repo, and stop before submitting.
