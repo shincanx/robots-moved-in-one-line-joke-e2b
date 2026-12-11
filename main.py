@@ -5,7 +5,6 @@ directory the entry is allowed to write to.
 """
 
 import os
-from pathlib import Path
 
 JOKE = (
     "My robot vacuum now leaves one sock in the hallway every morning, "
@@ -23,9 +22,11 @@ def check_gate(text: str) -> None:
 
 def main() -> None:
     check_gate(JOKE)
-    output_dir = Path(os.environ["MAKEFUN_OUTPUT_DIR"])
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(JOKE + "\n", encoding="utf-8")
+    output_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
+    os.makedirs(output_dir, exist_ok=True)
+    entry_path = os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as handle:
+        handle.write(JOKE + "\n")
     print(JOKE)
 
 
